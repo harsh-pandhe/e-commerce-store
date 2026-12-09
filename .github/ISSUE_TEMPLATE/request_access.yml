@@ -1,0 +1,29 @@
+name: Request Private Core Access
+description: Request read access to the private *-core source repository
+title: "[Access Request] Private Core Repository"
+labels: ["access-request"]
+body:
+  - type: input
+    id: github_handle
+    attributes:
+      label: GitHub Username
+      placeholder: "@your-handle"
+    validations:
+      required: true
+  - type: dropdown
+    id: purpose
+    attributes:
+      label: Purpose
+      options:
+        - Technical Hiring / Portfolio Review
+        - Academic / Research Collaboration
+        - Open-Source / Partner Contribution
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Context
+      description: Briefly describe what you would like to review or collaborate on.
+    validations:
+      required: true
