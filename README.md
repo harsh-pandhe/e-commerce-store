@@ -1,83 +1,53 @@
 <div align="center">
 
-# E-Commerce Store — Full-Stack MERN Storefront & Admin Suite
+# E-Commerce Store (shelved)
 
-**Production-grade online retail platform with dual Shopping & Admin portals, Cloudinary media pipeline, and PayPal checkout.**
+**A full-stack MERN online shop with a customer storefront and an admin panel, Cloudinary image uploads and PayPal checkout.**
 
+[![Status: Shelved](https://img.shields.io/badge/status-shelved%20Dec%202026-lightgrey.svg)](#status)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Security Policy](https://img.shields.io/badge/Security-Policy-green.svg)](SECURITY.md)
-[![Private Core](https://img.shields.io/badge/Source-Private%20Core-orange.svg)](.github/ISSUE_TEMPLATE/request_access.yml)
-
-Architecture & Showcase Repository
 
 </div>
 
----
+> **Status: shelved in December 2026.** It is not in use, the Vercel deployment is paused, and this repository is archived (read-only). It stays here as a record of the project.
 
-## Overview
+## What it was
 
-This public repository serves as the **documentation, architecture showcase, changelog, and issue tracker** for **e-commerce-store**. To protect operational configurations, API keys, and proprietary core logic, the source code is maintained in the private companion repository `harsh-pandhe/e-commerce-store-core`.
+A learning-and-portfolio build of a complete online shop:
 
-## Key Capabilities
+- **Storefront:** product listing with filters and sorting, live search, product details, star ratings and reviews.
+- **Cart and checkout:** cart saved per user, saved addresses, PayPal checkout (sandbox), order history.
+- **Admin panel:** add, edit and delete products with Cloudinary image upload, feature banners, order list and status updates.
+- **Accounts:** register and sign in with JWT in an HttpOnly cookie and bcrypt-hashed passwords; admin and shopper roles.
 
-- **Customer Storefront:** Faceted catalog filtering, live search, product detail modals, verified star ratings & reviews
-- **Cart & Checkout:** Persistent MongoDB cart, multi-address book, PayPal checkout & order tracking
-- **Admin Command Center:** Inventory CRUD, Cloudinary image upload, order lifecycle & status management
-- **Security & Auth:** JWT cookie sessions, bcryptjs password hashing, environment-isolated secrets
-
-## System Architecture
+## How it worked
 
 ```mermaid
 flowchart TD
-    U[Shopper / Admin Browser] --> FE[React + Vite + Radix UI]
-    FE -->|REST + Cookies| API[Express API Server]
-    API --> AUTH[JWT + bcryptjs Auth]
-    API --> DB[(MongoDB Atlas)]
-    API --> CLD[Cloudinary Media CDN]
-    API --> PP[PayPal Checkout SDK]
+    U[Shopper / admin browser] --> FE[React + Vite + Tailwind + Radix UI, Redux Toolkit]
+    FE -->|REST + cookies| API[Express API]
+    API --> DB[(MongoDB via Mongoose)]
+    API --> CLD[Cloudinary image uploads]
+    API --> PP[PayPal REST SDK, sandbox]
 ```
-
-## Request / Data Flow
-
-```mermaid
-sequenceDiagram
-    actor User
-    participant Client as React Storefront
-    participant API as Express Server
-    participant DB as MongoDB
-    participant PayPal as PayPal SDK
-    User->>Client: Add to Cart & Checkout
-    Client->>API: POST /api/shop/order/create
-    API->>PayPal: Create Payment Intent
-    PayPal-->>Client: Approval URL
-    User->>PayPal: Authorize Payment
-    API->>DB: Capture & Persist Order
-```
-
-## Technology Stack
 
 | Layer | Technology |
 |---|---|
-| **Frontend** | React 18 + Vite + Tailwind CSS + Radix UI |
-| **Backend** | Node.js + Express + REST API |
-| **Database** | MongoDB + Mongoose |
-| **Auth** | JWT + HttpOnly Cookies + bcryptjs |
-| **Media & Pay** | Cloudinary SDK + PayPal REST SDK |
+| Frontend | React 18, Vite, Tailwind CSS, Radix UI (shadcn), Redux Toolkit |
+| Backend | Node.js, Express 4 |
+| Database | MongoDB, Mongoose |
+| Auth | JWT in HttpOnly cookies, bcryptjs |
+| Media and payments | Cloudinary SDK, PayPal REST SDK |
 
-## Dual-Repo Security Model
+## Source code
 
-```mermaid
-flowchart LR
-    PUB[Public Showcase: e-commerce-store] -->|Docs, Issues, Releases| EXT[Community / Recruiters]
-    EXT -->|Access Request Issue| REV[Maintainer Review]
-    REV -->|Approved| CORE[Private Core: e-commerce-store-core]
-```
+The source lives in the private companion repository `harsh-pandhe/e-commerce-store-core`, which has instructions to run it locally. It is archived too. If you'd like to read it, contact me below.
 
-## Request Private Core Access
+## Status
 
-Recruiters, collaborators, and technical reviewers can request read access to `e-commerce-store-core`:
-1. Open an issue using the **[Request Private Core Access](.github/ISSUE_TEMPLATE/request_access.yml)** template, or
-2. Reach out directly via the contact channels below.
+- Shelved December 2026. No further work planned.
+- It was only ever run locally and as a paused Vercel front-end preview; it never took real orders or payments.
+- History: [CHANGELOG.md](CHANGELOG.md).
 
 ## Contact
 
